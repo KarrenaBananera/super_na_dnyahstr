@@ -1,0 +1,36 @@
+package Hello
+import testProfession
+import testSecondProfession
+import ProfessionChooseUnit
+import ProfessionBase
+import ConflagrationObjects
+import UnitIds
+import ProfessionHandler
+import ClosureEvents
+import ClosureTimers
+import ProfessionUtils
+import EventsProfessions
+/* Hello and welcome to Wurst!
+This is just a demo package. 
+You can modify it to tests things out 
+and then later delete it and create your own, new packages.
+Enjoy WurstScript? Consider starring our repo https://github.com/wurstscript/WurstScript */ 
+
+init
+	print("Hello World")
+	print("123")1
+	prit(1)
+	createUnit(UnitIds.humanbarracks)
+	createUnit(UnitIds.goblinzeppelin)
+	players[0]..addGold(1000)..addLumber(1000)
+	for int i = 0 to 10
+		createUnit(UnitIds.farm)
+		createUnit(players[1], UnitIds.footman, vec2(500, 500))
+		createUnit(players[12],UnitIds.wisp)
+	
+		
+	//var va = EventListener.onCast(prof.getChooseInformation().spellId,s)
+		
+init
+	//playersProfs.get(players[0]).push(new Test())
+			

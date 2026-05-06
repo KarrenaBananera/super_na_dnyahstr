@@ -1,0 +1,39 @@
+package EventsProfessions
+import ProfessionBase
+import ClosureEvents
+
+class EventsProfessions
+
+    static function damageEvent()
+        EventListener.add(EVENT_UNIT_DAMAGED) -> 
+            unit target = GetTriggerUnit()
+            unit source = GetEventDamageSource()
+            let profs = unitsProfs.get(source)
+            if (profs != null) 
+                for Profession prof in profs
+                    prof.onDealDamage(source, target)
+
+    static function reciveDamageEvent()
+        EventListener.add(EVENT_UNIT_DAMAGED) -> 
+            unit source = GetTriggerUnit()
+            unit target = GetEventDamageSource()
+            let profs = unitsProfs.get(source)
+            if (profs != null) 
+                for Profession prof in profs
+                    prof.onReciveDamage(source, target)
+
+    static function onDeathEvent()
+        EventListener.add(EVENT_PLAYER_UNIT_DEATH) -> 
+            unit source = GetDyingUnit()
+            let profs = unitsProfs.get(source)
+            if (profs != null) 
+                for Profession prof in profs
+                    prof.onDeath(source)
+
+
+
+
+init 
+    EventsProfessions.damageEvent()
+    EventsProfessions.reciveDamageEvent()
+    EventsProfessions.onDeathEvent()

@@ -1,0 +1,31 @@
+package testSecondProfession
+import ProfessionChooseInformation
+import ProfessionBase
+import Assets
+import ObjectIdGenerator
+
+public class Test2 extends Profession
+    static let chooseInformation = compiletime(new ChooseInformation("name2", "description2", Icons.bTNOneHeadedOgre))
+    
+    @compiletime
+    static function record()
+            professions.add(new Test2())
+
+   // override function getId() returns int
+   //     return id
+
+    override function getChooseInformation() returns ChooseInformation
+        return chooseInformation        
+
+    override function getName() returns string
+        return "testProf2Name"
+
+    override function getChooseId() returns int
+        return chooseInformation.spellId
+
+    override function onDealDamage(unit source,unit target)
+        target.flashEffect(Abilities.mortarMissile,"chest")
+        
+
+init
+    addProfession(new Test2())

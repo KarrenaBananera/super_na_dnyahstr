@@ -1,0 +1,28 @@
+package UnitEntersMapTrigger
+import ProfessionBase
+
+class UnitEntersMap
+    static let mapRegion = CreateRegion()..addRect(bj_mapInitialPlayableArea)
+    static trigger array onEnterTrigger
+
+init
+    var trig = CreateTrigger()
+    TriggerRegisterEnterRegion(trig, UnitEntersMap.mapRegion, null)
+    trig.addAction(function giveProfession)
+    
+    for i = 0 to bj_MAX_PLAYER_SLOTS - 1
+		UnitEntersMap.onEnterTrigger[i] = CreateTrigger()
+        TriggerRegisterEnterRegion(UnitEntersMap.onEnterTrigger[i], UnitEntersMap.mapRegion, null)
+
+
+function giveProfession()
+    let u = GetEnteringUnit()
+    let reg = GetTriggeringRegion()
+    
+    if reg == UnitEntersMap.mapRegion
+        let profs = playersProfs.get(u.getOwner())
+        if not profs.isEmpty()
+            unitsProfs.put(u, profs.copy())
+            
+            for profession in unitsProfs.get(u)
+                profession.onMapEnter(u)

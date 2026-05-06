@@ -1,0 +1,46 @@
+package ProfessionBase
+import ProfessionChooseInformation
+import LinkedList
+import ClosureEvents
+import HashMap
+
+public constant IterableMap<int,Profession> chooseToProfession = compiletime(new IterableMap<int,Profession>)
+public constant LinkedList<Profession> professions = compiletime(new LinkedList<Profession>())
+
+public constant HashMap<unit, LinkedList<Profession>> unitsProfs = new HashMap<unit, LinkedList<Profession>>
+public constant HashMap<player, LinkedList<Profession>> playersProfs = new HashMap<player, LinkedList<Profession>> 
+
+public function addProfession(Profession prof)
+    //professions.add(prof)
+    chooseToProfession.put(prof.getChooseId(), prof)
+    print(prof..getName().getChooseId())
+            
+
+init 
+    for int i = 0 to bj_MAX_PLAYER_SLOTS-1
+        playersProfs.put(players[i], new LinkedList<Profession>)
+
+public abstract class Profession
+
+    //abstract function getId() returns int
+    
+    abstract function getChooseInformation() returns ChooseInformation
+    
+    abstract function getName() returns string
+
+    abstract function getChooseId() returns int
+
+    function onMapEnter(unit enteringUnit)
+        skip
+
+    function onDealDamage(unit source, unit target)
+        skip
+
+    function onReciveDamage(unit source, unit target)
+        skip
+
+    function onDeath(unit u)
+        skip
+
+    function getIncompitableProfessions() returns LinkedList<Profession>
+        return new LinkedList<Profession>

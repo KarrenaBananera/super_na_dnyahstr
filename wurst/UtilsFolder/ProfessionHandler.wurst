@@ -1,0 +1,32 @@
+package ProfessionHandler
+import public BuffObjEditing
+import ProfessionChooseInformation
+import public UnitEntersMapTrigger
+import ChannelAbilityPreset
+import ProfessionBase
+import LinkedList
+
+
+public class ProfessionHandler
+
+    static function createProfessionChooseAbility(ChooseInformation info)
+        createProfessionChooseAbility(info.spellId, info.spellName, info.spellDescription, info.spellIcon)
+
+    static function createProfessionChooseAbility(int id, string name, string description, string icon)
+        new ChannelAbilityPreset(id, 4, true)
+        ..setName(name)
+        ..presetTooltipNormal(lvl -> name)
+        ..presetTooltipNormalExtended(lvl -> description)
+        ..presetIcon(icon)
+        ..presetButtonPosNormal(0, 0)
+        ..presetManaCost(lvl -> (lvl-1) * 100 + 1)
+        ..presetCooldown(lvl -> 1.)
+        ..presetHotkey("")
+        ..presetTargetTypes(Targettype.NONE)
+        ..setLevels(3)
+        ..setTooltipNormalExtended(3, "|cFFFF0000Incompatible with the chosen professions|r")
+        
+    @compiletime
+    static function professionsCompile()
+        for Profession prof in professions
+            createProfessionChooseAbility(prof.getChooseInformation())

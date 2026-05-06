@@ -1,0 +1,24 @@
+package ProfessionChooseUnit
+import ObjectIdGenerator
+import UnitIds
+import UnitObjEditing
+import AbilityIds
+import ObjectIds
+import Buildings
+
+public let PROFESSION_UNIT_ID = compiletime(UNIT_ID_GEN.next())
+public constant INCOMPITABLE_LVL = 3
+
+@compiletime
+function professionChooseUnit()
+    new BuildingDefinition(PROFESSION_UNIT_ID, UnitIds.cannontower)
+    ..setManaMaximum(100)
+    ..setAttack1WeaponType(WeaponType.None)
+    ..setAttack2WeaponType(WeaponType.None)
+    ..setAttack1ShowUI(false)
+    ..setAttack2ShowUI(false)
+    ..setAttacksEnabled(0) 
+    ..setName("Выбор")
+    ..setNormalAbilities(toRawCode(AbilityIds.invulnerable))
+    ..setModelFile(Buildings.arcaneVault1)
+    ..setUnitClassification("Peon")

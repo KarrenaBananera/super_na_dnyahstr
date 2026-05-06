@@ -1,0 +1,8 @@
+package ProfessionIdGenerator
+
+class ProfessionIdGenerator
+    static int number = -1
+
+    static function getNextId() returns int
+        number++
+        return number

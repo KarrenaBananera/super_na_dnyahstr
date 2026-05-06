@@ -1,0 +1,101 @@
+package GameStart
+import DialogBox
+import ProfessionChooseUnit
+import ProfessionBase
+import ClosureTimers
+import ClosureEvents
+import ClosureForGroups
+
+int professionsAmount
+Profession array professionsArray
+group ChoosingPlayers
+EventListener startEvent
+init
+    let host = getHost()
+    doAfter(0.1) -> 
+        
+        getProfessionsAmount()
+        let dialogBox = new DialogBox("Profs count")
+        for int i = 1 to 5
+            int a = i
+            dialogBox.addButton(a.toString()) ->
+                createProfessionChoose(a)
+                destroy dialogBox
+            dialogBox.display(host, true) 
+    /*doAfter(0.2) -> 
+        createProfessionChoose(2)
+        for prof in professions
+            prof.getName()
+        for key in chooseToProfession
+            let val = chooseToProfession.get(key)
+            print("key: " +  key.toString() + " val: " + val.getName()) */
+    startEvent = EventListener.add(EVENT_PLAYER_UNIT_DEATH) -> 
+        let dyingUnit = GetDyingUnit()
+        if ChoosingPlayers.isEmpty() and dyingUnit.getTypeId() == PROFESSION_UNIT_ID
+            startGame()
+
+function startGame()
+    destroy startEvent
+    skip
+
+function createProfessionChoose(int professionsAmount)
+    for int i = 0 to bj_MAX_PLAYERS-1
+        if (players[i].isIngame())
+
+            let u = createUnit(players[i],PROFESSION_UNIT_ID,ZERO2)
+            ..setMana(professionsAmount.toReal())
+            
+            ChoosingPlayers.add(u)
+            addProfessions(u, 2)
+           // addProfessions(u, professionsAmount)
+
+            let eventLs = EventListener.onCast(u) _caster ->
+                if (u.getTypeId() == PROFESSION_UNIT_ID)
+
+                    let professionId = GetSpellAbilityId()
+                    player choosingPlayer = u.getOwner()
+                    
+
+                    let choosenProf = chooseToProfession.get(professionId)
+                    playersProfs.get(choosingPlayer).push(choosenProf)
+                    print("выброна профа:" + choosenProf.getName() + choosenProf.getChooseInformation().spellName) 
+                    
+                    doAfter(0.1 )->
+                        u.incAbilityLevel(professionId)
+
+                    for Profession prof in choosenProf.getIncompitableProfessions()
+                        u.setAbilityLevel(prof.getChooseId(), INCOMPITABLE_LVL)
+
+                    if (u.getMana() < 0.4)
+                        u.kill()
+                        ChoosingPlayers.remove(u)
+
+            doAfter(60.) -> 
+                u.kill()
+                ChoosingPlayers.remove(u)
+                destroy eventLs
+
+
+function addProfessions(unit u, int count)
+    int addedProfessions = 0
+    while addedProfessions != count
+        Profession prof = professionsArray[GetRandomInt(0, professionsAmount-1)]
+        //print(prof.getName())
+        if not u.hasAbility(prof.getChooseId())
+            addedProfessions++
+            u.addAbility(prof.getChooseId())
+
+function getProfessionsAmount()
+    int i = 0
+    for Profession prof in professions
+        professionsArray[i] = prof
+        i++
+    print(i)
+    professionsAmount = i
+
+function getHost() returns player
+    for int i = 0 to bj_MAX_PLAYERS-1
+        if (players[i].isIngame())
+            return players[i]
+    return players[99]
+

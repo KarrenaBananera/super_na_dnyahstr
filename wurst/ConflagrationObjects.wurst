@@ -1,0 +1,25 @@
+package ConflagrationObjects
+import public ConflagrationConstants
+import public BuffObjEditing
+import ChannelAbilityPreset
+import OrderStringFactory
+import Orders
+
+public let SPELL_ID = compiletime(ABIL_ID_GEN.next())
+public let BUFF_OBJ = compiletime(createDummyBuffObject(BUFF_NAME, BUFF_TT,	Icons.bTNFireBolt, Abilities.incinerateBuff, "chest"))
+public let ORDER_STRING = compiletime(new OrderStringFactory().getOrderString(false))
+@compiletime 
+function genObj()
+        new ChannelAbilityPreset(SPELL_ID, 4, true)
+        ..setName(SPELL_NAME)
+        ..presetTooltipNormal(lvl -> SPELL_TT_NORMAL)
+        ..presetTooltipNormalExtended(lvl -> SPELL_TT_EXTENDED)
+        ..presetIcon(SPELL_ICON)
+        ..presetButtonPosNormal(0, 0)
+        ..presetManaCost(lvl -> 0)
+        ..presetCooldown(lvl -> 4.)
+        ..presetHotkey("Q")
+        ..presetTargetTypes(Targettype.POINT)
+        ..presetAreaofEffect(lvl -> SPELL_RADIUS)
+        ..presetOption(Option.TARGETIMAGE, true)
+        .presetBaseOrderID(lvl -> ORDER_STRING)

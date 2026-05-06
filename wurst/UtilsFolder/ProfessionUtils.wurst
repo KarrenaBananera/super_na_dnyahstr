@@ -1,0 +1,21 @@
+package ProfessionUtils
+import UnitIds
+
+public function unit.isUnitSolider() returns bool
+	if (this.getTypeId() == UnitIds.trollburrow)
+        return false
+    if (this.isType(UNIT_TYPE_ANCIENT))
+        return false
+    if (this.isType(UNIT_TYPE_STRUCTURE))
+        return false
+
+    if (this.isType(UNIT_TYPE_MELEE_ATTACKER))
+        return true
+    if (this.isType(UNIT_TYPE_RANGED_ATTACKER))
+        return true
+    if (this.isType(UNIT_TYPE_GROUND))
+        return true
+    if (this.isType(UNIT_TYPE_FLYING))
+        return true
+    
+    return false

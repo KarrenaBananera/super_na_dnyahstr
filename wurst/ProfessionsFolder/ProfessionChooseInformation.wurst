@@ -1,0 +1,20 @@
+package ProfessionChooseInformation
+import ObjectIdGenerator
+
+public class ChooseInformation
+    int spellId
+    string spellIcon
+    string spellName
+    string spellDescription
+
+    construct(int id, string name, string description, string icon)
+        spellId = id
+        spellIcon = icon
+        spellName = name
+        spellDescription = description
+        
+    construct(string name, string description, string icon)
+        spellId = ABIL_ID_GEN.next()
+        spellIcon = icon
+        spellName = name
+        spellDescription = description

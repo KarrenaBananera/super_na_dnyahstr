@@ -1,0 +1,50 @@
+package testProfession
+import ProfessionUtils
+import public ProfessionChooseInformation
+import ProfessionBase
+import ConflagrationObjects
+import UnitEntersMapTrigger
+import DummyCaster
+import ObjectIdGenerator
+//public Test testClass = compiletime(new Test())
+
+
+        
+public class Test extends Profession
+    static let chooseInformation = compiletime(new ChooseInformation("name", "description", Icons.bTNInnerFire))
+   
+    @compiletime
+    static function record()
+        professions.add(new Test())
+
+    //override function getId() returns int
+    //   return id
+    override function getChooseId() returns int
+        return chooseInformation.spellId
+
+    override function getChooseInformation() returns ChooseInformation
+        return chooseInformation
+
+    override function getName() returns string
+        return "testProf1Name"
+
+    override function onMapEnter(unit u) 
+        if (u.isUnitSolider())
+		    u.addAbility(SPELL_ID)
+
+
+    override function onDealDamage(unit source, unit target)
+        source.flashEffect(Abilities.bloodImpact,"chest")
+        target.flashEffect(Abilities.fireLordDeathExplode,"chest")
+
+    override function onDeath(unit dyingUnit)
+        new DummyCaster()
+        ..origin(dyingUnit.getPos())
+        ..castPoint(SPELL_ID, 1, String2OrderIdBJ(ORDER_STRING), dyingUnit.getPos())
+        //print(ORDER_STRING)
+
+    override function onReciveDamage(unit source, unit target)
+        source.flashEffect(Abilities.fireLordDeathExplode, "chest")
+
+init
+    addProfession(new Test())
